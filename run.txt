@@ -1,0 +1,27 @@
+KT1 — среда и результаты прогона
+================================
+
+Среда:
+- ОС: Windows 11, терминал PowerShell (VS Code)
+- Python: 3.13.5
+- Pytest: 9.1.1 (виртуальное окружение .venv внутри папки python)
+- Запуск: .\.venv\Scripts\python.exe -m pytest -q test_student_design.py
+
+Исходник:
+- Репозиторий: GildedRose-Refactoring-Kata
+- Коммит: d6407909c73b2ba61bfa7568af0d9bdce1902fd5
+
+Результат прогона:
+- Итог: 2 failed, 11 passed in 0.08s (13 тестов)
+
+Упавшие тесты (оба — дефект D1, Conjured Mana Cake):
+1) test_conjured_before_deadline — assert 9 == 8
+   Item("Conjured Mana Cake", 3, 10) -> Conjured Mana Cake, 2, 9
+   Факт: качество снизилось на 1 (10 -> 9); ожидание: на 2 (10 -> 8)
+2) test_conjured_after_deadline — assert 8 == 6
+   Item("Conjured Mana Cake", 0, 10) -> Conjured Mana Cake, -1, 8
+   Факт: качество снизилось на 2 (10 -> 8); ожидание: на 4 (10 -> 6)
+
+Вывод: программа не учитывает правило conjured-товаров
+(деградация вдвое быстрее обычной), в коде gilded_rose.py
+отдельной ветки для "Conjured" нет.
